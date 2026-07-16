@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nandini Enterprises - Premium Corrugated Box Manufacturer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            /* Premium Corrugated Box Texture Theme Background */
+            background-color: #f3e6d5;
+            background-image: linear-gradient(90deg, rgba(139, 69, 19, 0.05) 1px, transparent 1px),
+                              linear-gradient(rgba(139, 69, 19, 0.05) 1px, transparent 1px);
+            background-size: 15px 15px;
+            color: #2c3e50;
+            scroll-behavior: smooth;
+        }
+
+        /* 1. TOP INFO BAR */
+        .top-bar {
+            background-color: #0c2340;
+            color: #ffffff;
+            padding: 12px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid #d35400;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .top-bar-left a, .top-bar-right a {
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .top-bar-left a:hover, .top-bar-right a:hover {
+            color: #e67e22;
+        }
+
+        /* 2. MAIN HEADER & NAVBAR */
+        .main-header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            width: 100%;
+            border-bottom: 1px solid #e2d7c7;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #d35400, #e67e22);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(211, 84, 0, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 26px;
+            color: #0c2340;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            font-size: 12px;
+            color: #d35400;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-and-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 6px;
+        }
+
+        nav a:hover, nav a.active {
+            color: #d35400;
+            background-color: rgba(211, 84, 0, 0.08);
+        }
+
+        /* PREMIUM NAVBAR GST BADGE STYLE */
+        .gst-navbar-badge {
+            background-color: #faf0e6;
+            color: #d35400;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px dashed #d35400;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ABOUT US DROPDOWN */
+        .nav-item-about {
+            position: relative;
+        }
+
+        .about-dropdown {
+            position: absolute;
+            top: 130%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background-color: #0c2340;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-top: 3px solid #d35400;
+            font-size: 13px;
+            line-height: 1.5;
+            pointer-events: none;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-item-about:hover .about-dropdown {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .quote-btn {
+            background: linear-gradient(135deg, #0c2340, #1a365d);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(12, 35, 64, 0.2);
+        }
+
+        .quote-btn:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(211, 84, 0, 0.3);
+        }
+
+        /* 3. HERO BANNER SECTION */
+        .hero-section {
+            background: linear-gradient(to right, rgba(255,255,255,0.95) 45%, rgba(243,230,213,0.8)), 
+                        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 6%;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 580px;
+            border-bottom: 1px solid #e2d7c7;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            width: 100%;
+        }
+
+        .hero-content h2 {
+            font-size: 54px;
+            color: #0c2340;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .hero-content h2 span { color: #d35400; }
+        .hero-content p { font-size: 18px; color: #4a5568; margin: 20px 0 35px 0; }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #2c3e50;
+            background: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            border: 1px solid #e2d7c7;
+        }
+
+        .badge-item i {
+            background: #0c2340;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .badge-item.orange i { background: #d35400; }
+        .hero-actions { display: flex; gap: 20px; }
+
+        .action-btn {
+            padding: 15px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .btn-blue { background-color: #0c2340; }
+        .btn-orange { background-color: #d35400; }
+
+        /* 4. FLOATING SIDEBAR */
+        .floating-sidebar {
+            position: fixed;
+            right: 0;
+            top: 35%;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 1000;
+        }
+
+        .float-icon {
+            width: 50px;
+            height: 50px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 22px;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .float-icon:hover { transform: translateX(-5px); }
+        .f-wa { background-color: #25D366; }
+        .f-call { background-color: #2980b9; }
+        .f-quote { background-color: #d35400; }
+
+        /* 5. PRODUCTS SECTION */
+        .products-section {
+            padding: 80px 6%;
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-header h2 { font-size: 36px; color: #0c2340; font-weight: 800; text-transform: uppercase; }
+        .section-header p { color: #64748b; font-size: 16px; margin-top: 8px; margin-bottom: 50px; }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e2d7c7;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(12, 35, 64, 0.1);
+            border-color: #d35400;
+        }
+
+        .box-placeholder {
+            width: 85px;
+            height: 85px;
+            background: #fbf9f6;
+            margin: 0 auto 25px auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d35400;
+            font-size: 32px;
+            border: 1px solid #e2d7c7;
+        }
+
+        .product-card:hover .box-placeholder { background: #d35400; color: white; }
+        .product-card h3 { font-size: 19px; color: #0c2340; font-weight: 700; margin-bottom: 12px; }
+        .product-card p { font-size: 14px; color: #555; }
+
+        /* 6. GALLERY SECTION WITH DYNAMIC UPLOAD/DELETE */
+        .gallery-section {
+            padding: 80px 6%;
+            background-color: #ffffff;
+            border-top: 1px solid #e2d7c7;
+            border-bottom: 1px solid #e2d7c7;
+            text-align: center;
+        }
+
+        .upload-container {
+            margin-bottom: 40px;
+        }
+
+        .upload-label {
+            background: linear-gradient(135deg, #0c2340, #1a365d);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(12, 35, 64, 0.2);
+            transition: all 0.3s;
+        }
+
+        .upload-label:hover {
+            background: #d35400;
+            box-shadow: 0 6px 20px rgba(211, 84, 0, 0.3);
+        }
+
+        #imageUpload {
+            display: none;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 4px solid white;
+            height: 250px;
+            background-color: #f7f3ed;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(12, 35, 64, 0.95));
+            padding: 20px;
+            color: white;
+            text-align: left;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* RED DELETE BUTTON ON TOP RIGHT OF IMAGE */
+        .delete-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: rgba(231, 76, 60, 0.9);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            opacity: 0; /* normal me chupa rahega */
+        }
+
+        .gallery-item:hover .delete-btn {
+            opacity: 1; /* hover karne par dikhega */
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+            transform: scale(1.1);
+        }
+
+        /* MAP SECTION */
+        .map-section { padding: 60px 6%; text-align: center; background-color: #ffffff; }
+        .map-container { border-radius: 12px; overflow: hidden; border: 4px solid white; box-shadow: 0 6px 25px rgba(0,0,0,0.08); margin: 30px auto; max-width: 1200px;}
+        .map-container iframe { width: 100%; height: 450px; border: 0; display: block; }
+        
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #0c2340;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* 7. BOTTOM FEATURES STRIP */
+        .features-strip {
+            background-color: #faf6f0;
+            padding: 40px 6%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2d7c7;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .feature-item i { font-size: 32px; color: #d35400; }
+        .feature-text h4 { font-size: 16px; color: #0c2340; font-weight: 700; }
+        .feature-text p { font-size: 13px; color: #666; }
+
+        @media (max-width: 1280px) {
+            .main-header { flex-direction: column; gap: 15px; }
+            .nav-and-actions { flex-direction: column; gap: 15px; width: 100%; }
+            nav { flex-wrap: wrap; justify-content: center; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section { text-align: center; justify-content: center; padding: 60px 20px; }
+            .hero-actions { flex-direction: column; }
+            .badge-grid { grid-template-columns: 1fr; }
+            .top-bar-left { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <a href="tel:9212755465"><i class="fa-solid fa-phone-volume"></i> 9212755465</a>
+            <a href="tel:9910141679"><i class="fa-solid fa-phone-volume"></i> 9910141679</a>
+            <a href="mailto:vk41253@gmail.com"><i class="fa-solid fa-envelope-open-text"></i> vk41253@gmail.com</a>
+        </div>
+        <div class="top-bar-right">
+            <a href="https://www.google.com/maps/search/?api=1&query=28.7139580,77.3094510" target="_blank">
+                <i class="fa-solid fa-map-location-dot" style="color: #e67e22;"></i> Plot No. 55, Amit Vihar, Ghaziabad, UP
+            </a>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-area">
+            <div class="logo-box">NE</div>
+            <div class="logo-text">
+                <h1>NANDINI</h1>
+                <span>Enterprises</span>
+            </div>
+        </div>
+        
+        <div class="nav-and-actions">
+            <nav>
+                <a href="#" class="active"><i class="fa-solid fa-house"></i> HOME</a>
+                
+                <div class="nav-item-about">
+                    <a href="#factory-location"><i class="fa-solid fa-address-card"></i> ABOUT US</a>
+                    <div class="about-dropdown">
+                        <strong>Nandini Enterprises</strong><br>
+                        Crafting trust & heavy-duty protection for your products since day one.
+                    </div>
+                </div>
+
+                <a href="#our-products"><i class="fa-solid fa-boxes-packing"></i> PRODUCTS</a>
+                <a href="#our-gallery"><i class="fa-solid fa-images"></i> GALLERY</a>
+                <a href="#factory-location"><i class="fa-solid fa-location-dot"></i> LOCATION</a>
+            </nav>
+
+            <div class="gst-navbar-badge">
+                <i class="fa-solid fa-id-card"></i> GSTIN: 09AHTPK1046J1ZZ
+            </div>
+
+            <a href="mailto:vk41253@gmail.com?subject=Business Inquiry" class="quote-btn"><i class="fa-solid fa-paper-plane"></i> GET A QUOTE</a>
+        </div>
+    </header>
+
+    <div class="floating-sidebar">
+        <a href="https://wa.me/9212755465" class="float-icon f-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="tel:9212755465" class="float-icon f-call"><i class="fa-solid fa-phone"></i></a>
+        <a href="mailto:vk41253@gmail.com?subject=Quote Request" class="float-icon f-quote"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h2>STRONG PACKAGING.<br><span>SAFE DELIVERY.</span></h2>
+            <p>High quality corrugated boxes in custom sizes for every business need.</p>
+            
+            <div class="badge-grid">
+                <div class="badge-item"><i class="fa-solid fa-shield-halved"></i> BEST QUALITY MATERIAL</div>
+                <div class="badge-item orange"><i class="fa-solid fa-box-open"></i> CUSTOM SIZES AVAILABLE</div>
+                <div class="badge-item orange"><i class="fa-solid fa-cubes"></i> STRONG & DURABLE</div>
+                <div class="badge-item"><i class="fa-solid fa-truck-fast"></i> TIMELY DELIVERY</div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="tel:9212755465" class="action-btn btn-blue"><i class="fa-solid fa-phone"></i> CALL NOW</a>
+                <a href="https://wa.me/9212755465" class="action-btn btn-orange" target="_blank"><i class="fa-brands fa-whatsapp"></i> WHATSAPP US</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section" id="our-products">
+        <div class="section-header">
+            <h2>Our Products</h2>
+            <p>We offer a wide range of corrugated packaging solutions to meet your business requirements.</p>
+        </div>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="box-placeholder"><i class="fa-solid fa-box"></i></div>
+                <h3>3 Ply Corrugated Boxes</h3>
+                <p>Lightweight & cost-effective packaging for safe delivery.</p>
+            </div>
+            <div class="product-card">
+                <div class="box-placeholder"><i class="fa-solid fa-boxes-stacked"></i></div>
+                <h3>5 Ply Corrugated Boxes</h3>
+                <p>Extra strength & durability for heavy-duty packaging.</p>
+            </div>
+            <div class="product-card">
+                <div class="box-placeholder"><i class="fa-solid fa-print"></i></div>
+                <h3>Printed Corrugated Boxes</h3>
+                <p>High quality printing for strong brand presence.</p>
+            </div>
+            <div class="product-card">
+                <div class="box-placeholder"><i class="fa-solid fa-arrows-left-right-to-line"></i></div>
+                <h3>Custom Size Boxes</h3>
+                <p>Best quality custom sizes as per your requirement.</p>
+            </div>
+            <div class="product-card">
+                <div class="box-placeholder"><i class="fa-solid fa-fire"></i></div>
+                <h3>Two Burner Box Glass</h3>
+                <p>Premium safe packaging for glass stove items.</p>
+            </div>
+            <div class="product-card">
+                <div class="box-placeholder"><i class="fa-solid fa-fire-burner"></i></div>
+                <h3>Three Burner Box Glass</h3>
+                <p>Highly secure shockproof box layout.</p>
+            </div>
+            <div class="product-card">
+                <div class="box-placeholder"><i class="fa-solid fa-cube"></i></div>
+                <h3>Single Burner Box</h3>
+                <p>Perfect dimensions box for compact burners.</p>
+            </div>
+            <div class="product-card">
+                <div class="box-placeholder"><i class="fa-solid fa-pallet"></i></div>
+                <h3>Two Burner Box</h3>
+                <p>Optimized dimension durable stove package box.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="our-gallery">
+        <div class="section-header">
+            <h2>Product Gallery</h2>
+            <p>Upload your manufacturing photos. Hover on any image to delete it.</p>
+        </div>
+
+        <div class="upload-container">
+            <label for="imageUpload" class="upload-label">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload New Product Photo
+            </label>
+            <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/jpg" onchange="previewImage(event)">
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="map-section" id="factory-location">
+        <div class="section-header">
+            <h2><i class="fa-solid fa-compass" style="color: #d35400;"></i> Find Us on Google Maps</h2>
+            <p>Visit our manufacturing unit easily using the live GPS navigation map below.</p>
+        </div>
+        
+        <div class="map-container">
+            <iframe 
+                src="https://maps.google.com/maps?q=28.7139580,77.3094510&z=15&output=embed" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=28.7139580,77.3094510" target="_blank" class="map-btn">
+            <i class="fa-solid fa-location-arrow"></i> Open Navigation Route
+        </a>
+    </section>
+
+    <div class="features-strip">
+        <div class="feature-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <div class="feature-text">
+                <h4>PREMIUM QUALITY</h4>
+                <p>We use best quality raw materials for long-lasting strength.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <i class="fa-solid fa-building-shield"></i>
+            <div class="feature-text">
+                <h4>GOVT. REGISTERED FIRM</h4>
+                <p>100% Tax Compliant & Verified Business.</p>
+            </div>
+        </div>
+        <div class="feature-item">
+            <i class="fa-solid fa-sliders"></i>
+            <div class="feature-text">
+                <h4>CUSTOM SOLUTIONS</h4>
+                <p>Custom sizes, designs & printing as per your requirements.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Website open hote hi sabhi purani saved images ko local storage se load karega
+        document.addEventListener("DOMContentLoaded", loadSavedImages);
+
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const base64Image = reader.result;
+                const uniqueId = 'img_' + Date.now(); // Har image ko ek id milegi delete karne ke liye
+                
+                // 1. Screen par new photo dikhayega
+                displayImageInGrid(base64Image, uniqueId);
+                
+                // 2. Browser memory me hamesha ke liye save karega
+                saveImageToLocal(base64Image, uniqueId);
+            };
+            if(event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+
+        // Screen par photo aur delete button banane ka function
+        function displayImageInGrid(imageSrc, id) {
+            const output = document.getElementById('galleryGrid');
+            const newItem = document.createElement('div');
+            newItem.className = 'gallery-item';
+            newItem.id = id;
+            newItem.innerHTML = `
+                <button class="delete-btn" onclick="deleteImage('${id}')" title="Delete Image">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+                <img src="${imageSrc}" alt="Nandini Enterprises Box">
+                <div class="gallery-overlay">
+                    <h4>Nandini Enterprises Box</h4>
+                    <p>Premium Quality Box Inventory.</p>
+                </div>
+            `;
+            // Nayi uploaded image gallery me sabse pehle (Top Par) dikhegi
+            output.insertBefore(newItem, output.firstChild);
+        }
+
+        // Local Storage me save karne ka logic
+        function saveImageToLocal(imageSrc, id) {
+            let images = localStorage.getItem('nandiniGallery') ? JSON.parse(localStorage.getItem('nandiniGallery')) : [];
+            images.push({ id: id, src: imageSrc });
+            localStorage.setItem('nandiniGallery', JSON.stringify(images));
+        }
+
+        // Saved images ko wapas lane ka logic
+        function loadSavedImages() {
+            let images = localStorage.getItem('nandiniGallery') ? JSON.parse(localStorage.getItem('nandiniGallery')) : [];
+            // Invert loop taaki order hamesha sahi rahe
+            for (let i = 0; i < images.length; i++) {
+                displayImageInGrid(images[i].src, images[i].id);
+            }
+        }
+
+        // DELETE FUNCTIONALITY: Ek click me photo screen aur memory dono se delete ho jayegi
+        function deleteImage(id) {
+            if(confirm("Kya aap is image ko gallery se delete karna chahte hain?")) {
+                // 1. Screen se card hatayein
+                const element = document.getElementById(id);
+                if(element) element.remove();
+
+                // 2. Browser memory se filter karke delete karein
+                let images = localStorage.getItem('nandiniGallery') ? JSON.parse(localStorage.getItem('nandiniGallery')) : [];
+                images = images.filter(img => img.id !== id);
+                localStorage.setItem('nandiniGallery', JSON.stringify(images));
+            }
+        }
+    </script>
+
+</body>
+</html>
